@@ -1,3 +1,5 @@
+-- github push da update.
+
 if not game:IsLoaded() then
 	game.Loaded:Wait()
 end
