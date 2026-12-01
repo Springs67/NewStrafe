@@ -1,3 +1,4 @@
+--github please update :)
 if shared.GuiLibrary then
     shared.GuiLibrary:Destroy()
     shared.GuiLibrary = nil
@@ -32,13 +33,13 @@ local downloadFile = function(path: string)
         return readfile('Strafe/' .. path)
     end
 
-    local newContent = game:HttpGet('https://raw.githubusercontent.com/Springs67/Strafe/refs/heads/Main/'..path)
+    local newContent = game:HttpGet('https://raw.githubusercontent.com/Springs67/NewStrafe/refs/heads/Main/'..path)
     local oldContent = isfile('Strafe/' .. path) and readfile('Strafe/' .. path) or ''
 
     if newContent ~= oldContent then
         writefile(
             'Strafe/' .. path,
-            game:HttpGet('https://raw.githubusercontent.com/Springs67/Strafe/refs/heads/Main/'..path)
+            game:HttpGet('https://raw.githubusercontent.com/Springs67/NewStrafe/refs/heads/Main/'..path)
         )
 
         repeat task.wait(0.5) until isfile('Strafe/' .. path)
