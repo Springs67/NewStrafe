@@ -1,5 +1,3 @@
---github please update :)
--- trigger da github update v2
 if shared.GuiLibrary then
     shared.GuiLibrary:Destroy()
     shared.GuiLibrary = nil
@@ -17,9 +15,19 @@ repeat
     lplr = cloneref(game:GetService('Players')).LocalPlayer
 until lplr
 
+if isfolder('Strafe') and not isfile('Strafe/Data.lua') then
+    delfolder('Strafe')
+end
+
 if not isfolder('Strafe') then
-    for i, v in {'Strafe', 'Strafe/Games', 'Strafe/Configs', 'Strafe/Libraries'} do
+    for i, v in {'Strafe', 'Strafe/Games', 'Strafe/Configs', 'Strafe/Libraries', 'Strafe/Assets'} do
         makefolder(v)
+    end
+end
+
+if not isfile('Strafe/Assets/checkmark.png') then
+    for i, v in {'checkmark.png', 'warning.png', 'x.png'} do
+        writefile('Strafe/Assets/' .. v, game:HttpGet('https://raw.githubusercontent.com/Springs67/NewStrafe/refs/heads/Main/Assets/' .. v))
     end
 end
 
@@ -46,6 +54,11 @@ local downloadFile = function(path: string)
         repeat task.wait(0.5) until isfile('Strafe/' .. path)
 
         return readfile('Strafe/' .. path)
+    elseif not isfile('Strafe/' .. path) then
+        writefile(
+            'Strafe/' .. path,
+            game:HttpGet('https://raw.githubusercontent.com/Springs67/NewStrafe/refs/heads/Main/'..path)
+        )
     end
 
     return readfile('Strafe/' .. path)
@@ -80,6 +93,7 @@ shared.Entity = loadstring(downloadFile('Libraries/Entity.lua'))()
 shared.Data = loadstring(downloadFile('Data.lua'))()
 
 loadstring(downloadFile('Games/Universal.lua'))()
+task.spawn(downloadFile, 'Main.lua')
 
 local Games = loadstring(downloadFile('Games.lua'))()
 for index, value in Games do
