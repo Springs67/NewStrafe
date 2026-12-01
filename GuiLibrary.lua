@@ -64,7 +64,8 @@ local notificationSort = Instance.new("UIListLayout")
 notificationSort.Padding = UDim.new(0, 10)
 notificationSort.Parent = notificationFrame
 
-local games = loadstring(shared.downloadFile('Games.lua'))() -- silly whoopsies
+-- definitely didnt forget to download it...
+local games = loadstring(shared.downloadFile('Games.lua'))()
 local function getGame(idF: number)
 	for i, v in games do
 		for _, id in v do
